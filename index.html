@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BruxScreen – Avaliação de Bruxismo</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="script.js"></script>
+  <!--
+    Este aplicativo é baseado nas recomendações do BruxScreen e nas atualizações
+    de definição de bruxismo. O BruxScreen, descrito por Lobbezoo e colegas,
+    foi desenvolvido para complementar o Standardised Tool for the Assessment
+    of Bruxism (STAB) e atende ao princípio A4 (acurácia, aplicabilidade,
+    acessibilidade e acessibilidade) através de um questionário (BruxScreen‑Q)
+    e de um formulário de avaliação clínica (BruxScreen‑C)【426988018849026†L324-L333】.
+    O presente aplicativo adapta esses elementos para uso rápido em clínica
+    odontológica. A classificação empregada segue a recomendação de que o
+    bruxismo seja classificado como presente quando houver autorrelato positivo
+    acompanhado de sinais clínicos; a ausência de ambos indica bruxismo
+    clinicamente ausente【4780761224915†L264-L269】.
+  -->
+</head>
+<body>
+  <header>
+    <h1>Avaliação de Bruxismo do Sono e da Vigília</h1>
+  </header>
+  <main id="app">
+    <!-- Seção 1: Informações do Paciente -->
+    <section>
+      <h2>1. Informações do Paciente</h2>
+      <div class="form-group">
+        <label for="nomePaciente">Nome completo</label>
+        <input type="text" id="nomePaciente" required />
+      </div>
+      <div class="form-group">
+        <label for="dataNascimento">Data de nascimento</label>
+        <input type="date" id="dataNascimento" required />
+      </div>
+      <div class="form-group">
+        <label for="sexo">Sexo</label>
+        <select id="sexo" required>
+          <option value="">Selecione</option>
+          <option value="Feminino">Feminino</option>
+          <option value="Masculino">Masculino</option>
+          <option value="Outro">Outro</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="dataAvaliacao">Data da avaliação</label>
+        <input type="date" id="dataAvaliacao" required />
+      </div>
+    </section>
+
+    <!-- Seção 2: Avaliação Subjetiva -->
+    <section>
+      <h2>2. Avaliação Subjetiva (BruxScreen‑Q)</h2>
+      <div class="form-group">
+        <label>Você range ou aperta os dentes durante o sono?</label>
+        <div>
+          <label><input type="radio" name="sonoBruxismo" value="sim"/> Sim</label>
+          <label><input type="radio" name="sonoBruxismo" value="nao"/> Não</label>
+        </div>
+      </div>
+      <div class="form-group" id="freqSonoGroup" style="display:none;">
+        <label>Frequência (sono)</label>
+        <select id="freqSono">
+          <option value="Nunca">Nunca</option>
+          <option value="Às vezes">Às vezes</option>
+          <option value="Regularmente">Regularmente</option>
+          <option value="Frequentemente">Frequentemente</option>
+          <option value="Sempre">Sempre</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Você aperta os dentes quando está acordado?</label>
+        <div>
+          <label><input type="radio" name="vigiliaAperta" value="sim"/> Sim</label>
+          <label><input type="radio" name="vigiliaAperta" value="nao"/> Não</label>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Percebe tensão ou pressão na mandíbula durante o dia?</label>
+        <div>
+          <label><input type="radio" name="tensaoMandibula" value="sim"/> Sim</label>
+          <label><input type="radio" name="tensaoMandibula" value="nao"/> Não</label>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Dor ou desconforto ao acordar na face/mandíbula?</label>
+        <div>
+          <label><input type="radio" name="dorAcordar" value="sim"/> Sim</label>
+          <label><input type="radio" name="dorAcordar" value="nao"/> Não</label>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Estalos ou ruídos ao abrir ou fechar a boca?</label>
+        <div>
+          <label><input type="radio" name="estalos" value="sim"/> Sim</label>
+          <label><input type="radio" name="estalos" value="nao"/> Não</label>
+        </div>
+      </div>
+    </section>
+
+    <!-- Seção 3: Fatores Associados -->
+    <section>
+      <h2>3. Fatores Associados</h2>
+      <div class="form-group">
+        <label>Xerostomia / boca seca?</label>
+        <div>
+          <label><input type="radio" name="xerostomia" value="sim"/> Sim</label>
+          <label><input type="radio" name="xerostomia" value="nao"/> Não</label>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Refluxo gastroesofágico?</label>
+        <div>
+          <label><input type="radio" name="refluxo" value="sim"/> Sim</label>
+          <label><input type="radio" name="refluxo" value="nao"/> Não</label>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Sintomas de apneia obstrutiva do sono?</label>
+        <div>
+          <label><input type="radio" name="apneia" value="sim"/> Sim</label>
+          <label><input type="radio" name="apneia" value="nao"/> Não</label>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Ronco durante o sono?</label>
+        <div>
+          <label><input type="radio" name="ronco" value="sim"/> Sim</label>
+          <label><input type="radio" name="ronco" value="nao"/> Não</label>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Uso de medicamentos com potencial para causar bruxismo?</label>
+        <div class="checkbox-group">
+          <label><input type="checkbox" id="isrs"/> ISRS</label>
+          <label><input type="checkbox" id="ansioliticos"/> Ansiolíticos</label>
+          <label><input type="checkbox" id="estimulantes"/> Estimulantes</label>
+          <label><input type="checkbox" id="outrosMed"/> Outros</label>
+        </div>
+        <input type="text" id="outrosMedTexto" placeholder="Descreva outros medicamentos" style="display:none;" />
+      </div>
+      <div class="form-group">
+        <label>Uso de drogas recreativas?</label>
+        <div>
+          <label><input type="radio" name="drogasRecreativas" value="sim"/> Sim</label>
+          <label><input type="radio" name="drogasRecreativas" value="nao"/> Não</label>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Fumante?</label>
+        <div>
+          <label><input type="radio" name="fumante" value="sim"/> Sim</label>
+          <label><input type="radio" name="fumante" value="nao"/> Não</label>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Consumo de cafeína?</label>
+        <div>
+          <label><input type="radio" name="cafeina" value="sim"/> Sim</label>
+          <label><input type="radio" name="cafeina" value="nao"/> Não</label>
+        </div>
+        <div id="qntCafeinaGroup" style="display:none;" class="inner-group">
+          <label for="qntCafeina">Quantidade (xícaras/dia)</label>
+          <input type="number" id="qntCafeina" min="0" step="1"/>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Dieta rica em alimentos/bebidas ácidas?</label>
+        <div>
+          <label><input type="radio" name="dietaAcida" value="sim"/> Sim</label>
+          <label><input type="radio" name="dietaAcida" value="nao"/> Não</label>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Diagnóstico neurológico prévio?</label>
+        <div>
+          <label><input type="radio" name="neuroDiagnostico" value="sim"/> Sim</label>
+          <label><input type="radio" name="neuroDiagnostico" value="nao"/> Não</label>
+        </div>
+      </div>
+    </section>
+
+    <!-- Seção 4: Avaliação Clínica -->
+    <section>
+      <h2>4. Avaliação Clínica (BruxScreen‑C)</h2>
+      <div class="form-group">
+        <label>Hiperatividade do masseter</label>
+        <div>
+          <label><input type="radio" name="masseter" value="presente"/> Presente</label>
+          <label><input type="radio" name="masseter" value="ausente"/> Ausente</label>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Marcas de mordida – Lábios</label>
+        <div>
+          <label><input type="radio" name="mordidaLabios" value="sim"/> Sim</label>
+          <label><input type="radio" name="mordidaLabios" value="nao"/> Não</label>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Marcas de mordida – Bochechas</label>
+        <div>
+          <label><input type="radio" name="mordidaBochechas" value="sim"/> Sim</label>
+          <label><input type="radio" name="mordidaBochechas" value="nao"/> Não</label>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Marcas de mordida – Língua</label>
+        <div>
+          <label><input type="radio" name="mordidaLingua" value="sim"/> Sim</label>
+          <label><input type="radio" name="mordidaLingua" value="nao"/> Não</label>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Desgaste dental (TWES)</label>
+        <select id="desgasteDental">
+          <option value="0">0 – Sem desgaste visível</option>
+          <option value="1">1 – Desgaste visível limitado ao esmalte</option>
+          <option value="2">2 – Desgaste com exposição de dentina e perda de altura ≤1/3</option>
+          <option value="3">3 – Perda de altura >1/3 e <2/3</option>
+          <option value="4">4 – Perda de altura ≥2/3</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Tipo de desgaste</label>
+        <div>
+          <label><input type="radio" name="tipoDesgaste" value="mecanico"/> Mecânico</label>
+          <label><input type="radio" name="tipoDesgaste" value="quimico"/> Químico</label>
+          <label><input type="radio" name="tipoDesgaste" value="misto"/> Misto</label>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Usa placa oclusal?</label>
+        <div>
+          <label><input type="radio" name="placaOclusal" value="sim"/> Sim</label>
+          <label><input type="radio" name="placaOclusal" value="nao"/> Não</label>
+        </div>
+      </div>
+      <div id="placaDetalhes" style="display:none;" class="inner-group">
+        <div class="form-group">
+          <label>Placa com marcas?</label>
+          <div>
+            <label><input type="radio" name="placaMarcas" value="sim"/> Sim</label>
+            <label><input type="radio" name="placaMarcas" value="nao"/> Não</label>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Tipo de marca</label>
+          <div>
+            <label><input type="radio" name="tipoMarca" value="estrias"/> Estrias</label>
+            <label><input type="radio" name="tipoMarca" value="pontos"/> Pontos</label>
+            <label><input type="radio" name="tipoMarca" value="mistas"/> Mistas</label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Botões de ação -->
+    <div class="actions">
+      <button id="btnCalcular" type="button">Calcular Classificação</button>
+      <button id="btnPdf" type="button" disabled>Gerar PDF</button>
+    </div>
+
+    <!-- Resultados -->
+    <section id="resultadoSection" style="display:none;">
+      <h2>5. Classificação</h2>
+      <p id="resultadoSono"></p>
+      <p id="resultadoVigilia"></p>
+    </section>
+  </main>
+  <!-- Rodapé fixo -->
+  <footer>
+    Questionário inspirado em: Lobbezoo et al. The bruxism screener (BruxScreen): Development, pilot testing and face validity. J Oral Rehabil. 2024 Jan;51(1):59-66. Criado por Profa. Dra. Juliana Stuginski Barbosa – (16) 97404‑3488 – @dtmdororofacial
+  </footer>
+</body>
+</html>
